@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pet Esperança - Adote um Amigo para Vida Toda 🐾</title>
-    <link rel="stylesheet" href="css/landing.css">
+    <title>Pet Esperança - ONG de Adoção de Cães e Gatos 🐾</title>
+    <link rel="stylesheet" href="css/landing-ong.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="sla.css">
 </head>
 <body>
     <!-- Header -->
@@ -25,230 +25,403 @@
                     <circle cx="75" cy="100" r="10" fill="#E67E22"/>
                     <circle cx="125" cy="100" r="10" fill="#E67E22"/>
                 </svg>
-                <span class="logo-text">Pet Esperança</span>
+                <div class="logo-info">
+                    <span class="logo-title">Pet Esperança</span>
+                    <span class="logo-subtitle">ONG de Adoção</span>
+                </div>
             </div>
-            <button class="nav-menu" id="menuBtn">
+            
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
-            <div class="nav-links" id="navLinks">
-                <a href="#como-funciona">Como Funciona</a>
-                <a href="#sobre">Sobre</a>
-                <a href="#depoimentos">Depoimentos</a>
-                <a href="login.html" class="nav-login">Entrar</a>
-            </div>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#sobre-nos">Sobre Nós</a></li>
+                <li><a href="#doar-animal">Doar Animal</a></li>
+                <li><a href="#adotar">Adotar</a></li>
+                <li><a href="#ajude-nos">Ajude-nos</a></li>
+                <li><a href="login.html" class="nav-btn">Entrar</a></li>
+            </ul>
         </nav>
     </header>
 
-    <!-- Promo Banner -->
-    <div class="promo-banner">
-        <p>✨ Oferta Especial: Adote e Ganhe Kit Completo Grátis ✨</p>
-    </div>
-
     <!-- Hero Section -->
     <section class="hero">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1 class="hero-title">
-                    Adote um Amigo.<br>
-                    <span class="gradient-text">Mude Duas Vidas.</span>
-                </h1>
-                <p class="hero-subtitle">
-                    Conectamos você com cães e gatos que esperam por um lar cheio de amor. 
-                    Descubra seu companheiro perfeito em 2 minutos.
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge">💚 ONG sem fins lucrativos</span>
+                <h1 class="hero-title">Todo Animal Merece Uma Família</h1>
+                <p class="hero-text">
+                    Somos uma ONG dedicada a resgatar, cuidar e encontrar lares amorosos 
+                    para cães e gatos abandonados. Junte-se a nós nessa missão!
                 </p>
-                <div class="hero-cta">
-                    <a href="feed.html" class="btn-primary">
-                        Encontrar Meu Pet
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
+                <div class="hero-buttons">
+                    <a href="#adotar" class="btn btn-primary">
+                        <span>🐾 Quero Adotar</span>
                     </a>
-                    <div class="hero-features">
-                        <span>✓ 100% Gratuito</span>
-                        <span>✓ Suporte Total</span>
-                    </div>
+                    <a href="#doar-animal" class="btn btn-outline">
+                        <span>❤️ Doar um Animal</span>
+                    </a>
                 </div>
             </div>
-            <div class="hero-image">
-                <div class="floating-card card-1">
-                    <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400&h=300&fit=crop" alt="Cachorro feliz">
-                    <span class="card-name">Max, 2 anos</span>
-                </div>
-                <div class="floating-card card-2">
-                    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400&h=300&fit=crop" alt="Gato fofo">
-                    <span class="card-name">Luna, 1 ano</span>
-                </div>
-                <div class="floating-card card-3">
-                    <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&h=300&fit=crop" alt="Golden retriever">
-                    <span class="card-name">Thor, 3 anos</span>
-                </div>
-            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Role para descobrir</span>
+            <div class="scroll-arrow">↓</div>
         </div>
     </section>
 
     <!-- Stats Section -->
-    <section class="stats">
+    <section class="stats-section">
         <div class="container">
             <div class="stats-grid">
-                <div class="stat-item">
+                <div class="stat-card">
+                    <div class="stat-icon">🏠</div>
                     <h3 class="stat-number">500+</h3>
                     <p class="stat-label">Animais Adotados</p>
                 </div>
-                <div class="stat-item">
-                    <h3 class="stat-number">95%</h3>
-                    <p class="stat-label">Famílias Felizes</p>
-                </div>
-                <div class="stat-item">
+                <div class="stat-card">
+                    <div class="stat-icon">🐕</div>
                     <h3 class="stat-number">50+</h3>
                     <p class="stat-label">Pets Disponíveis</p>
                 </div>
+                <div class="stat-card">
+                    <div class="stat-icon">❤️</div>
+                    <h3 class="stat-number">95%</h3>
+                    <p class="stat-label">Famílias Felizes</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <h3 class="stat-number">200+</h3>
+                    <p class="stat-label">Voluntários</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Why Section -->
-    <section class="why-section">
+    <!-- Sobre Nós -->
+    <section class="sobre-section" id="sobre-nos">
         <div class="container">
-            <div class="why-content">
-                <div class="why-image">
-                    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600&h=600&fit=crop" alt="Cachorro e gato juntos">
+            <div class="section-header">
+                <span class="section-tag">Quem Somos</span>
+                <h2 class="section-title">Sobre a Pet Esperança</h2>
+                <p class="section-subtitle">
+                    Nascemos do amor pelos animais e da vontade de fazer a diferença
+                </p>
+            </div>
+
+            <div class="sobre-content">
+                <div class="sobre-image">
+                    <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=600&h=500&fit=crop" alt="Voluntários da ONG">
+                    <div class="image-badge">
+                        <span class="badge-year">Desde 2020</span>
+                    </div>
                 </div>
-                <div class="why-text">
-                    <h2 class="section-title">
-                        Tudo que eles precisam.<br>
-                        Nada que eles não mereçam.
-                    </h2>
-                    <p class="section-description">
-                        Cada animal na Pet Esperança recebe cuidados veterinários completos, 
-                        alimentação adequada e muito carinho enquanto aguarda sua família. 
-                        Porque acreditamos que todo pet merece o melhor.
-                    </p>
-                    <ul class="why-list">
-                        <li>
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                <circle cx="12" cy="12" r="10" fill="#27AE60"/>
-                                <path d="M8 12L11 15L16 9" stroke="white" stroke-width="2" stroke-linecap="round"/>
-                            </svg>
-                            Vacinação em dia
-                        </li>
-                        <li>
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                <circle cx="12" cy="12" r="10" fill="#27AE60"/>
-                                <path d="M8 12L11 15L16 9" stroke="white" stroke-width="2" stroke-linecap="round"/>
-                            </svg>
-                            Castração incluída
-                        </li>
-                        <li>
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                <circle cx="12" cy="12" r="10" fill="#27AE60"/>
-                                <path d="M8 12L11 15L16 9" stroke="white" stroke-width="2" stroke-linecap="round"/>
-                            </svg>
-                            Acompanhamento pós-adoção
-                        </li>
+
+                <div class="sobre-text">
+                    <div class="sobre-card">
+                        <div class="card-icon">💚</div>
+                        <h3>Nossa Missão</h3>
+                        <p>Resgatar, cuidar e encontrar lares amorosos para animais abandonados, promovendo a adoção responsável e o bem-estar animal.</p>
+                    </div>
+
+                    <div class="sobre-card">
+                        <div class="card-icon">👁️</div>
+                        <h3>Nossa Visão</h3>
+                        <p>Um mundo onde todos os animais tenham um lar seguro, carinho e respeito que merecem.</p>
+                    </div>
+
+                    <div class="sobre-card">
+                        <div class="card-icon">⭐</div>
+                        <h3>Nossos Valores</h3>
+                        <p>Amor, responsabilidade, transparência e compromisso com o bem-estar de cada animal.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doar Animal -->
+    <section class="doar-section" id="doar-animal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Precisa de Ajuda?</span>
+                <h2 class="section-title">Doe um Animal para Adoção</h2>
+                <p class="section-subtitle">
+                    Se você encontrou um animal ou não pode mais cuidar do seu pet, podemos ajudar!
+                </p>
+            </div>
+
+            <div class="doar-content">
+                <div class="doar-info">
+                    <h3>Como Funciona?</h3>
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Entre em Contato</h4>
+                                <p>Preencha o formulário com as informações do animal</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Avaliação</h4>
+                                <p>Nossa equipe avaliará o caso e agendará uma visita</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Acolhimento</h4>
+                                <p>O animal receberá cuidados e ficará disponível para adoção</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="doar-form-card">
+                    <h3>📋 Documentação Necessária</h3>
+                    <form class="doar-form" id="doarForm">
+                        <div class="form-group">
+                            <label for="pet-idade">
+                                <span class="label-icon">🎂</span>
+                                Idade do Pet
+                            </label>
+                            <input type="text" id="pet-idade" placeholder="Ex: 2 anos, 6 meses..." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pet-raca">
+                                <span class="label-icon">🐾</span>
+                                Raça
+                            </label>
+                            <input type="text" id="pet-raca" placeholder="Ex: SRD, Labrador, Persa..." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="vacinacao" required>
+                                <span class="checkmark"></span>
+                                <span class="checkbox-text">
+                                    <span class="label-icon">💉</span>
+                                    Vacinação em dia (obrigatório)
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pet-descricao">
+                                <span class="label-icon">📝</span>
+                                Informações Adicionais
+                            </label>
+                            <textarea id="pet-descricao" rows="4" placeholder="Conte-nos sobre o temperamento, saúde e história do animal..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">
+                            Enviar Solicitação
+                        </button>
+
+                        <p class="form-note">
+                            💡 <strong>Importante:</strong> Entraremos em contato em até 24 horas
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Adotar -->
+    <section class="adotar-section" id="adotar">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Adoção Responsável</span>
+                <h2 class="section-title">Quero Adotar um Pet</h2>
+                <p class="section-subtitle">
+                    Preencha o formulário e encontre seu novo melhor amigo!
+                </p>
+            </div>
+
+            <div class="adotar-content">
+                <div class="adotar-form-card">
+                    <h3>📋 Documentação para Adoção</h3>
+                    <form class="adotar-form" id="adotarForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="adotante-nome">
+                                    <span class="label-icon">👤</span>
+                                    Nome Completo
+                                </label>
+                                <input type="text" id="adotante-nome" placeholder="Seu nome completo" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="adotante-cpf">
+                                    <span class="label-icon">🆔</span>
+                                    CPF
+                                </label>
+                                <input type="text" id="adotante-cpf" placeholder="000.000.000-00" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="adotante-telefone">
+                                    <span class="label-icon">📱</span>
+                                    Telefone
+                                </label>
+                                <input type="tel" id="adotante-telefone" placeholder="(00) 00000-0000" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="adotante-email">
+                                    <span class="label-icon">📧</span>
+                                    E-mail
+                                </label>
+                                <input type="email" id="adotante-email" placeholder="seu@email.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="adotante-endereco">
+                                <span class="label-icon">🏠</span>
+                                Endereço Completo
+                            </label>
+                            <input type="text" id="adotante-endereco" placeholder="Rua, número, bairro, cidade - UF" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tipo-moradia">
+                                <span class="label-icon">🏡</span>
+                                Tipo de Moradia
+                            </label>
+                            <select id="tipo-moradia" required>
+                                <option value="">Selecione...</option>
+                                <option value="casa">Casa</option>
+                                <option value="apartamento">Apartamento</option>
+                                <option value="sitio">Sítio/Chácara</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="motivo-adocao">
+                                <span class="label-icon">💭</span>
+                                Por que deseja adotar?
+                            </label>
+                            <textarea id="motivo-adocao" rows="4" placeholder="Conte-nos sobre sua motivação para adotar..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">
+                            Ver Pets Disponíveis
+                        </button>
+
+                        <p class="form-note">
+                            ✅ Todos os dados são confidenciais e usados apenas para processo de adoção
+                        </p>
+                    </form>
+                </div>
+
+                <div class="adotar-info">
+                    <div class="info-card">
+                        <div class="info-icon">✅</div>
+                        <h4>Processo Transparente</h4>
+                        <p>Analisamos cada adoção com cuidado para garantir o bem-estar do animal</p>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">🏥</div>
+                        <h4>Pets Saudáveis</h4>
+                        <p>Todos os animais são vacinados, vermifugados e castrados</p>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">📞</div>
+                        <h4>Acompanhamento</h4>
+                        <p>Oferecemos suporte pós-adoção para ajudar na adaptação</p>
+                    </div>
+
+                    <div class="info-card highlight">
+                        <h4>💰 Adoção 100% Gratuita</h4>
+                        <p>Não cobramos nada! Queremos apenas que os animais encontrem um lar amoroso.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ajude-nos -->
+    <section class="ajude-section" id="ajude-nos">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Faça Parte</span>
+                <h2 class="section-title">Como Você Pode Ajudar</h2>
+                <p class="section-subtitle">
+                    Existem várias formas de contribuir com nossa missão!
+                </p>
+            </div>
+
+            <div class="ajude-grid">
+                <div class="ajude-card">
+                    <div class="ajude-icon">💰</div>
+                    <h3>Doações Financeiras</h3>
+                    <p>Sua contribuição ajuda com alimentação, vacinas e tratamentos veterinários</p>
+                    <ul class="ajude-list">
+                        <li>PIX: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="146471607167647166757a7775547b7a733a777b79">[email&#160;protected]</a></li>
+                        <li>Banco: 001 | Ag: 1234 | CC: 12345-6</li>
                     </ul>
-                    <a href="sobre-nos.html" class="btn-secondary">Saiba Mais</a>
+                    <a href="#" class="btn btn-outline">Doar Agora</a>
+                </div>
+
+                <div class="ajude-card">
+                    <div class="ajude-icon">🎁</div>
+                    <h3>Doações de Itens</h3>
+                    <p>Aceitamos ração, cobertores, caixas de transporte, medicamentos e brinquedos</p>
+                    <ul class="ajude-list">
+                        <li>📍 Rua Exemplo, 123 - Centro</li>
+                        <li>🕐 Seg-Sex: 8h às 18h</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">Ver Lista Completa</a>
+                </div>
+
+                <div class="ajude-card">
+                    <div class="ajude-icon">👥</div>
+                    <h3>Seja Voluntário</h3>
+                    <p>Ajude nos cuidados diários, eventos de adoção ou divulgação nas redes sociais</p>
+                    <ul class="ajude-list">
+                        <li>Passeadores de cães</li>
+                        <li>Fotógrafos</li>
+                        <li>Social media</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">Quero Ser Voluntário</a>
+                </div>
+
+                <div class="ajude-card">
+                    <div class="ajude-icon">🏠</div>
+                    <h3>Lar Temporário</h3>
+                    <p>Acolha um pet em sua casa enquanto ele aguarda adoção definitiva</p>
+                    <ul class="ajude-list">
+                        <li>Custeamos alimentação</li>
+                        <li>Fornecemos suporte veterinário</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">Saiba Mais</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- How It Works -->
-    <section class="how-it-works" id="como-funciona">
-        <div class="container">
-            <h2 class="section-title center">Como Funciona</h2>
-            <div class="steps-grid">
-                <div class="step-card">
-                    <div class="step-number">1</div>
-                    <h3>Navegue pelos Pets</h3>
-                    <p>Explore nossa galeria de cães e gatos disponíveis para adoção</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-number">2</div>
-                    <h3>Preencha o Formulário</h3>
-                    <p>Complete um breve questionário sobre você e sua casa</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-number">3</div>
-                    <h3>Conheça Seu Pet</h3>
-                    <p>Agende uma visita e conheça pessoalmente seu futuro amigo</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-number">4</div>
-                    <h3>Leve para Casa</h3>
-                    <p>Finalize a adoção e comece uma nova vida juntos!</p>
-                </div>
-            </div>
-            <div class="cta-center">
-                <a href="feed.html" class="btn-primary">Começar Agora</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials -->
-    <section class="testimonials" id="depoimentos">
-        <div class="container">
-            <h2 class="section-title center">Famílias Felizes</h2>
-            <p class="section-subtitle">88% dos adotantes relatam melhorias significativas na qualidade de vida</p>
-            
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
-                    <p class="testimonial-text">
-                        "Adotar a Mel foi a melhor decisão que tomamos! A equipe da Pet Esperança 
-                        nos deu todo o suporte e ela se adaptou perfeitamente à nossa família."
-                    </p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">M</div>
-                        <div>
-                            <p class="author-name">Maria Silva</p>
-                            <p class="author-pet">Adotou Mel em Dez/2024</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
-                    <p class="testimonial-text">
-                        "O Thor mudou nossa vida! Ele é brincalhão, carinhoso e trouxe tanta 
-                        alegria para nossa casa. Obrigado Pet Esperança!"
-                    </p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">J</div>
-                        <div>
-                            <p class="author-name">João Santos</p>
-                            <p class="author-pet">Adotou Thor em Nov/2024</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
-                    <p class="testimonial-text">
-                        "Processo super fácil e transparente. A Luna é perfeita e já faz parte 
-                        da família. Recomendo muito a Pet Esperança!"
-                    </p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">A</div>
-                        <div>
-                            <p class="author-name">Ana Costa</p>
-                            <p class="author-pet">Adotou Luna em Out/2024</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="cta-section">
+    <!-- CTA Final -->
+    <section class="cta-final">
         <div class="container">
             <div class="cta-content">
-                <h2 class="cta-title">Pronto para Mudar Duas Vidas?</h2>
-                <p class="cta-subtitle">Seu melhor amigo está esperando por você</p>
-                <a href="feed.html" class="btn-primary large">Ver Pets Disponíveis</a>
-                <p class="cta-guarantee">✓ Processo 100% Gratuito • ✓ Suporte Total • ✓ Garantia de Satisfação</p>
+                <h2>Pronto para Mudar uma Vida?</h2>
+                <p>Cada adoção salva um animal e transforma uma família. Comece agora!</p>
+                <div class="cta-buttons">
+                    <a href="#adotar" class="btn btn-white">🐾 Adotar Agora</a>
+                    <a href="#ajude-nos" class="btn btn-outline-white">❤️ Fazer Doação</a>
+                </div>
             </div>
         </div>
     </section>
@@ -259,7 +432,7 @@
             <div class="footer-grid">
                 <div class="footer-col">
                     <div class="footer-logo">
-                        <svg viewBox="0 0 200 200" class="logo-svg" width="40" height="40">
+                        <svg viewBox="0 0 200 200" class="logo-svg" width="50" height="50">
                             <path d="M100 40 L160 80 L160 160 L40 160 L40 80 Z" fill="#E74C3C" stroke="#C0392B" stroke-width="3"/>
                             <path d="M100 40 L160 80 L40 80 Z" fill="#C0392B"/>
                             <circle cx="100" cy="120" r="35" fill="#F39C12" stroke="#E67E22" stroke-width="3"/>
@@ -269,54 +442,42 @@
                             <circle cx="75" cy="100" r="10" fill="#E67E22"/>
                             <circle cx="125" cy="100" r="10" fill="#E67E22"/>
                         </svg>
-                        <span>Pet Esperança</span>
+                        <div>
+                            <strong>Pet Esperança</strong>
+                            <p>ONG de Adoção de Animais</p>
+                        </div>
                     </div>
-                    <p class="footer-description">
-                        Conectando animais resgatados com famílias amorosas desde 2020.
+                    <p class="footer-desc">
+                        Desde 2020 resgatando e encontrando lares para animais abandonados.
+                        Somos uma ONG sem fins lucrativos movida pelo amor aos animais.
                     </p>
                 </div>
 
                 <div class="footer-col">
                     <h4>Navegação</h4>
                     <ul>
-                        <li><a href="sobre-nos.html">Sobre Nós</a></li>
-                        <li><a href="feed.html">Adotar</a></li>
-                        <li><a href="#como-funciona">Como Funciona</a></li>
-                        <li><a href="central-virtual.html">Central Virtual</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Suporte</h4>
-                    <ul>
-                        <li><a href="documentacao.html">FAQ</a></li>
-                        <li><a href="#">Política de Privacidade</a></li>
-                        <li><a href="#">Termos de Uso</a></li>
-                        <li><a href="#">Contato</a></li>
+                        <li><a href="#sobre-nos">Sobre Nós</a></li>
+                        <li><a href="#doar-animal">Doar Animal</a></li>
+                        <li><a href="#adotar">Adotar</a></li>
+                        <li><a href="#ajude-nos">Ajude-nos</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-col">
                     <h4>Contato</h4>
                     <ul>
-                        <li>📞 +55 86 99922-5440</li>
-                        <li>📧 contato@petesperanca.com</li>
-                        <li>📍 Teresina, PI</li>
+                        <li>+55 86 99922-5440</li>
+                        <li>contato@petesperanca.org</li>
+                        <li>Teresina - PI</li>
+                        <li>Seg-Sex: 8h às 18h</li>
                     </ul>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2025 Pet Esperança. Todos os direitos reservados.</p>
-                <div class="footer-social">
-                    <a href="#" aria-label="Instagram">📷</a>
-                    <a href="#" aria-label="Facebook">📘</a>
-                    <a href="#" aria-label="Twitter">🐦</a>
-                </div>
+                <p>&copy; 2025 Pet Esperança ONG. Todos os direitos reservados. CNPJ: 00.000.000/0001-00</p>
             </div>
-        </div>
-    </footer>
-
-    <script src="index.js"></script>
+    <script src="sla.js"></script>
 </body>
+
 </html>
