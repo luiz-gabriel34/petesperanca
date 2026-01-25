@@ -1,46 +1,58 @@
 // ==========================================
-// MOBILE MENU TOGGLE
+// MOBILE NAVIGATION
 // ==========================================
 document.addEventListener('DOMContentLoaded', function() {
-    const menuBtn = document.getElementById('menuBtn');
-    const navLinks = document.getElementById('navLinks');
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
     
-    if (menuBtn && navLinks) {
-        menuBtn.addEventListener('click', function() {
-            navLinks.classList.toggle('active');
-            menuBtn.classList.toggle('active');
-        });
-        
-        // Close menu when clicking outside
-        document.addEventListener('click', function(event) {
-            if (!menuBtn.contains(event.target) && !navLinks.contains(event.target)) {
-                navLinks.classList.remove('active');
-                menuBtn.classList.remove('active');
+    if (navToggle && navMenu) {
+        navToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            navToggle.classList.toggle('active');
+            
+            // Animate hamburger
+            const spans = navToggle.querySelectorAll('span');
+            if (navToggle.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
             }
         });
         
         // Close menu when clicking a link
-        const links = navLinks.querySelectorAll('a');
-        links.forEach(link => {
+        const menuLinks = navMenu.querySelectorAll('a');
+        menuLinks.forEach(link => {
             link.addEventListener('click', function() {
-                navLinks.classList.remove('active');
-                menuBtn.classList.remove('active');
+                navMenu.classList.remove('active');
+                navToggle.classList.remove('active');
+                
+                const spans = navToggle.querySelectorAll('span');
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
             });
         });
     }
 });
 
 // ==========================================
-// SMOOTH SCROLL FOR ANCHOR LINKS
+// SMOOTH SCROLL
 // ==========================================
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));
         if (target) {
-            const offsetTop = target.offsetTop - 80;
+            const headerOffset = 80;
+            const elementPosition = target.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
             window.scrollTo({
-                top: offsetTop,
+                top: offsetPosition,
                 behavior: 'smooth'
             });
         }
@@ -48,72 +60,147 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 // ==========================================
-// SCROLL ANIMATIONS
-// ==========================================
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -100px 0px'
-};
-
-const observer = new IntersectionObserver(function(entries) {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
-    });
-}, observerOptions);
-
-// Observe all stat items, step cards, and testimonial cards
-document.addEventListener('DOMContentLoaded', function() {
-    const animateElements = document.querySelectorAll('.stat-item, .step-card, .testimonial-card');
-    
-    animateElements.forEach((el, index) => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        el.style.transition = `all 0.6s ease-out ${index * 0.1}s`;
-        observer.observe(el);
-    });
-});
-
-// ==========================================
 // HEADER SCROLL EFFECT
 // ==========================================
-let lastScroll = 0;
+let lastScrollTop = 0;
 const header = document.querySelector('.header');
 
 window.addEventListener('scroll', function() {
-    const currentScroll = window.pageYOffset;
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
     
-    if (currentScroll > 100) {
+    if (scrollTop > 100) {
         header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+        header.style.padding = '12px 0';
     } else {
         header.style.boxShadow = '0 2px 8px rgba(0,0,0,0.08)';
+        header.style.padding = '16px 0';
     }
     
-    lastScroll = currentScroll;
+    lastScrollTop = scrollTop;
 });
 
 // ==========================================
-// COUNTER ANIMATION FOR STATS
+// FORM VALIDATION & SUBMISSION
 // ==========================================
-function animateCounter(element, target, duration = 2000) {
-    let start = 0;
-    const increment = target / (duration / 16);
-    const isPercentage = target <= 100;
+
+// Doar Form
+const doarForm = document.getElementById('doarForm');
+if (doarForm) {
+    doarForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const vacinacao = document.getElementById('vacinacao').checked;
+        
+        if (!vacinacao) {
+            alert('⚠️ A vacinação em dia é obrigatória para doar um animal.');
+            return;
+        }
+        
+        // Simular envio
+        const formData = {
+            idade: document.getElementById('pet-idade').value,
+            raca: document.getElementById('pet-raca').value,
+            vacinacao: vacinacao,
+            descricao: document.getElementById('pet-descricao').value
+        };
+        
+        console.log('Dados do animal para doação:', formData);
+        
+        // Feedback visual
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '✓ Solicitação Enviada!';
+        submitBtn.style.background = '#27AE60';
+        submitBtn.disabled = true;
+        
+        setTimeout(() => {
+            alert('✅ Obrigado! Entraremos em contato em até 24 horas para agendar a visita.');
+            doarForm.reset();
+            submitBtn.innerHTML = originalText;
+            submitBtn.style.background = '';
+            submitBtn.disabled = false;
+        }, 2000);
+    });
+}
+
+// Adotar Form
+const adotarForm = document.getElementById('adotarForm');
+if (adotarForm) {
+    adotarForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = {
+            nome: document.getElementById('adotante-nome').value,
+            cpf: document.getElementById('adotante-cpf').value,
+            telefone: document.getElementById('adotante-telefone').value,
+            email: document.getElementById('adotante-email').value,
+            endereco: document.getElementById('adotante-endereco').value,
+            tipoMoradia: document.getElementById('tipo-moradia').value,
+            motivo: document.getElementById('motivo-adocao').value
+        };
+        
+        console.log('Dados do adotante:', formData);
+        
+        // Feedback visual
+        const submitBtn = this.querySelector('button[type="submit"]');
+        submitBtn.innerHTML = '✓ Redirecionando...';
+        submitBtn.style.background = '#27AE60';
+        submitBtn.disabled = true;
+        
+        setTimeout(() => {
+            // Salvar dados no localStorage
+            localStorage.setItem('adotante_dados', JSON.stringify(formData));
+            window.location.href = 'feed.html';
+        }, 1500);
+    });
+}
+
+// ==========================================
+// INPUT MASKS
+// ==========================================
+
+// CPF Mask
+const cpfInput = document.getElementById('adotante-cpf');
+if (cpfInput) {
+    cpfInput.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        value = value.replace(/(\d{3})(\d)/, '$1.$2');
+        value = value.replace(/(\d{3})(\d)/, '$1.$2');
+        value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+        e.target.value = value;
+    });
+}
+
+// Telefone Mask
+const telefoneInput = document.getElementById('adotante-telefone');
+if (telefoneInput) {
+    telefoneInput.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        value = value.replace(/^(\d{2})(\d)/g, '($1) $2');
+        value = value.replace(/(\d)(\d{4})$/, '$1-$2');
+        e.target.value = value;
+    });
+}
+
+// ==========================================
+// COUNTER ANIMATION
+// ==========================================
+function animateCounter(element, target) {
+    let current = 0;
+    const increment = target / 50;
+    const isPercentage = element.textContent.includes('%');
     
     const timer = setInterval(() => {
-        start += increment;
-        if (start >= target) {
+        current += increment;
+        if (current >= target) {
             element.textContent = target + (isPercentage ? '%' : '+');
             clearInterval(timer);
         } else {
-            element.textContent = Math.floor(start) + (isPercentage ? '%' : '+');
+            element.textContent = Math.floor(current) + (isPercentage ? '%' : '+');
         }
-    }, 16);
+    }, 30);
 }
 
-// Trigger counter animation when stats section is visible
 const statsObserver = new IntersectionObserver(function(entries) {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -128,96 +215,69 @@ const statsObserver = new IntersectionObserver(function(entries) {
 }, { threshold: 0.5 });
 
 document.addEventListener('DOMContentLoaded', function() {
-    const statsSection = document.querySelector('.stats');
+    const statsSection = document.querySelector('.stats-section');
     if (statsSection) {
         statsObserver.observe(statsSection);
     }
 });
 
 // ==========================================
-// FLOATING CARDS PARALLAX EFFECT
+// SCROLL TO TOP BUTTON (OPTIONAL)
 // ==========================================
-document.addEventListener('mousemove', function(e) {
-    const cards = document.querySelectorAll('.floating-card');
-    const x = e.clientX / window.innerWidth;
-    const y = e.clientY / window.innerHeight;
+function createScrollToTopButton() {
+    const button = document.createElement('button');
+    button.innerHTML = '↑';
+    button.className = 'scroll-to-top';
+    button.style.cssText = `
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        opacity: 0;
+        transition: all 0.3s ease;
+        z-index: 999;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    `;
     
-    cards.forEach((card, index) => {
-        const speed = (index + 1) * 5;
-        const xOffset = (x - 0.5) * speed;
-        const yOffset = (y - 0.5) * speed;
-        
-        card.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
-    });
-});
-
-// ==========================================
-// ADD MOBILE MENU STYLES DYNAMICALLY
-// ==========================================
-const style = document.createElement('style');
-style.textContent = `
-    @media (max-width: 768px) {
-        .nav-links {
-            position: fixed;
-            top: 78px;
-            left: 0;
-            right: 0;
-            background: white;
-            flex-direction: column;
-            padding: 24px;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
-            transform: translateY(-100%);
-            opacity: 0;
-            transition: all 0.3s ease;
-            pointer-events: none;
-        }
-        
-        .nav-links.active {
-            display: flex;
-            transform: translateY(0);
-            opacity: 1;
-            pointer-events: all;
-        }
-        
-        .nav-menu.active span:nth-child(1) {
-            transform: rotate(45deg) translate(6px, 6px);
-        }
-        
-        .nav-menu.active span:nth-child(2) {
-            opacity: 0;
-        }
-        
-        .nav-menu.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(6px, -6px);
-        }
-    }
-`;
-document.head.appendChild(style);
-
-// ==========================================
-// LAZY LOADING IMAGES
-// ==========================================
-if ('IntersectionObserver' in window) {
-    const imageObserver = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const img = entry.target;
-                if (img.dataset.src) {
-                    img.src = img.dataset.src;
-                    img.removeAttribute('data-src');
-                }
-                imageObserver.unobserve(img);
-            }
-        });
+    button.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     });
     
-    document.querySelectorAll('img[data-src]').forEach(img => {
-        imageObserver.observe(img);
+    window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 300) {
+            button.style.opacity = '1';
+            button.style.pointerEvents = 'all';
+        } else {
+            button.style.opacity = '0';
+            button.style.pointerEvents = 'none';
+        }
     });
+    
+    document.body.appendChild(button);
 }
+
+// Uncomment to enable scroll to top button
+// createScrollToTopButton();
 
 // ==========================================
 // CONSOLE MESSAGE
 // ==========================================
-console.log('%c🐾 Pet Esperança', 'font-size: 24px; font-weight: bold; color: #E74C3C;');
-console.log('%cAdote, não compre! 🐶🐱', 'font-size: 16px; color: #27AE60;');
+console.log('%c🐾 Pet Esperança ONG', 'font-size: 24px; font-weight: bold; color: #27AE60;');
+console.log('%c❤️ Adote, não compre! Salve uma vida hoje.', 'font-size: 16px; color: #E74C3C;');
+console.log('%cVisite nosso site e conheça os pets disponíveis para adoção.', 'font-size: 14px; color: #7f8c8d;');
+
+// ==========================================
+// PREVENT DEFAULT LINKS
+// ==========================================
+document.querySelectorAll('a[href="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+    });
+});
